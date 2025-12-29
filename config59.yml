@@ -1,0 +1,19 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.28.0
+    extraPortMappings:
+      - containerPort: 83
+        hostPort: 83
+        protocol: TCP
+      - containerPort: 445
+        hostPort: 445
+        protocol: TCP
+
+  - role: worker
+    image: kindest/node:v1.28.0
+  - role: worker
+    image: kindest/node:v1.28.0
+  - role: worker
+    image: kindest/node:v1.28.0
